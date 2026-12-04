@@ -9,7 +9,7 @@ const esc=s=>s.replace(/"/g,'&quot;');
 const adTag=ADS?`<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADS}" crossorigin="anonymous"></script>`:'';
 function layout({title,desc,url,content,ld}){return `<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${title}</title><meta name="description" content="${esc(desc)}"><link rel="canonical" href="${SITE}${url}">
-<link rel="stylesheet" href="${BASE}/style.css">${adTag}${ld?`<script type="application/ld+json">${JSON.stringify(ld)}</script>`:''}</head><body>
+<link rel="stylesheet" href="${BASE}/style.css?v=${Date.now()}">${adTag}${ld?`<script type="application/ld+json">${JSON.stringify(ld)}</script>`:''}</head><body>
 <header><a class="brand" href="${BASE}/"><svg class="logo" viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#fff"/><path d="M13 7h6v6h6v6h-6v6h-6v-6H7v-6h6z" fill="#0b6e8a"/></svg><span>حاسبات طبية</span></a><nav><a href="${BASE}/about.html">من نحن</a><a href="${BASE}/privacy.html">الخصوصية</a></nav></header>
 <main>${content}</main>
 <footer><p>المحتوى للتوعية العامة فقط ولا يغني عن استشارة الطبيب. لا نخزن أي بيانات تدخلها.</p><p><a href="${BASE}/about.html">من نحن</a> · <a href="${BASE}/privacy.html">سياسة الخصوصية</a> · <a href="${BASE}/disclaimer.html">إخلاء المسؤولية</a></p></footer></body></html>`;}
