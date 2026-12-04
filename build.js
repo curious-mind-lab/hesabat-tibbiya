@@ -16,6 +16,33 @@ const cross='<svg class="logo" viewBox="0 0 32 32" width="30" height="30" aria-h
 const ecg='<svg class="ecg" viewBox="0 0 600 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30h130l12-8 10 8h30l10-6 8 6h20l10 26 12-52 14 40 8-12h60l14-10 12 10h90l12-8 10 8h170" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const themeBtn='<button id="themeBtn" class="themebtn" type="button" aria-label="الوضع الليلي"><svg class="i-moon" viewBox="0 0 24 24" width="20" height="20"><path d="M21 13.5A9 9 0 1 1 10.5 3a7 7 0 0 0 10.5 10.5z" fill="currentColor"/></svg><svg class="i-sun" viewBox="0 0 24 24" width="20" height="20"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></g></svg></button>';
 const adTag=ADS?'<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client='+ADS+'" crossorigin="anonymous"></script>':'';
+const REVIEWED='4 ديسمبر 2026';
+const ISSUES='https://github.com/curious-mind-lab/hesabat-tibbiya/issues/new';
+const DISC='المحتوى مبني على معادلات منشورة في مراجع طبية، ولا يغني عن استشارة الطبيب أو التشخيص.';
+const pm=t=>'https://pubmed.ncbi.nlm.nih.gov/?term='+encodeURIComponent(t);
+const REFS=[
+ ['منظمات وإرشادات',[
+  ['WHO: Obesity and overweight (تصنيف BMI)','https://www.who.int/news-room/fact-sheets/detail/obesity-and-overweight'],
+  ['WHO: Waist Circumference and Waist-Hip Ratio, Report of a WHO Expert Consultation (2008)','https://www.who.int/publications/i/item/9789241501491'],
+  ['ACC/AHA 2017 Guideline for High Blood Pressure in Adults (Whelton PK et al.)',pm('Whelton 2017 ACC/AHA guideline prevention detection evaluation management high blood pressure adults')],
+  ['ADA: Standards of Care in Diabetes','https://professional.diabetes.org/standards-of-care'],
+  ['KDIGO: Clinical Practice Guideline for the Evaluation and Management of CKD','https://kdigo.org'],
+  ['ACOG Committee Opinion 700: Methods for Estimating the Due Date','https://www.acog.org/clinical/clinical-guidance/committee-opinion/articles/2017/05/methods-for-estimating-the-due-date'],
+  ['IOM/NRC: Weight Gain During Pregnancy: Reexamining the Guidelines (2009)',pm('Weight Gain During Pregnancy: Reexamining the Guidelines Institute of Medicine 2009')]]],
+ ['الأوراق العلمية الأصلية للمعادلات',[
+  ['CKD-EPI 2021: Inker LA et al., N Engl J Med 2021;385:1737','https://doi.org/10.1056/NEJMoa2102953'],
+  ['Mifflin MD et al., Am J Clin Nutr 1990 (السعرات وBMR)',pm('Mifflin 1990 A new predictive equation for resting energy expenditure in healthy individuals')],
+  ['Devine BJ, Drug Intell Clin Pharm 1974 (الوزن المثالي)',pm('Devine 1974 Case study number 25 gentamicin therapy Drug Intelligence Clinical Pharmacy')],
+  ['Mosteller RD, N Engl J Med 1987;317:1098 (مساحة سطح الجسم)',pm('Mosteller 1987 Simplified calculation of body-surface area')],
+  ['Friedewald WT et al., Clin Chem 1972;18:499 (LDL)',pm('Friedewald 1972 Estimation of the concentration of low-density lipoprotein cholesterol in plasma without use of the preparative ultracentrifuge')],
+  ['Nathan DM et al., Diabetes Care 2008 (HbA1c وeAG)',pm('Nathan 2008 Translating the A1C assay into estimated average glucose values')],
+  ['Payne RB et al., BMJ 1973;4:643 (تصحيح الكالسيوم)',pm('Payne 1973 Interpretation of serum calcium in patients with abnormal serum proteins')],
+  ['Kraut JA, Madias NE, Clin J Am Soc Nephrol 2007;2:162 (فجوة الأنيون)',pm('Kraut Madias 2007 Serum anion gap its uses and limitations in clinical medicine')],
+  ['Tanaka H et al., J Am Coll Cardiol 2001;37:153 (معدل القلب الأقصى)',pm('Tanaka 2001 Age-predicted maximal heart rate revisited')],
+  ['Wilcox AJ et al., N Engl J Med 1995 (نافذة الخصوبة)',pm('Wilcox 1995 Timing of sexual intercourse in relation to ovulation')],
+  ['Hodgdon JA, Beckett MB, Naval Health Research Center 1984 (طريقة البحرية للدهون)',pm('Hodgdon Beckett 1984 Prediction of percent body fat for US Navy men and women')],
+  ['ISSN Position Stand: protein and exercise (2017)',pm('International Society of Sports Nutrition position stand protein and exercise 2017')]]]];
+const refsBody='<p>هذه المصادر التي بنيت عليها الحاسبات. كل صفحة أداة تذكر المرجع الخاص بها تحت «المعادلة والمرجع العلمي». بعض الروابط تفتح نتيجة بحث في PubMed عن الورقة الأصلية.</p>'+REFS.map(g=>'<h2>'+g[0]+'</h2><ul class="refs">'+g[1].map(r=>'<li><a href="'+r[1]+'" rel="noopener" target="_blank" dir="auto">'+r[0]+'</a></li>').join('')+'</ul>').join('')+'<p class="ref">'+DISC+'</p>';
 const A='?v='+VER;
 function layout(o){
  return '<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
@@ -27,7 +54,7 @@ function layout(o){
  +(o.ld||[]).map(x=>'<script type="application/ld+json">'+jsonSafe(x)+'</script>').join('')+'</head><body>'
  +'<header><a class="brand" href="'+BASE+'/">'+cross+'<span>حاسبات طبية</span></a><nav><a href="'+BASE+'/about.html">من نحن</a><a href="'+BASE+'/privacy.html">الخصوصية</a>'+themeBtn+'</nav></header>'
  +'<main>'+o.content+'</main>'
- +'<footer><p>المحتوى للتوعية العامة فقط ولا يغني عن استشارة الطبيب. لا نخزن أي بيانات تدخلها.'+(F>=3?' الموقع يعمل بدون إنترنت بعد أول زيارة.':'')+'</p><p><a href="'+BASE+'/about.html">من نحن</a> · <a href="'+BASE+'/privacy.html">سياسة الخصوصية</a> · <a href="'+BASE+'/disclaimer.html">إخلاء المسؤولية</a></p></footer>'
+ +'<footer><p>المحتوى للتوعية العامة فقط ولا يغني عن استشارة الطبيب. لا نخزن أي بيانات تدخلها.'+(F>=3?' الموقع يعمل بدون إنترنت بعد أول زيارة.':'')+'</p><p dir="ltr">by Dr Sayouda</p><p><a href="'+BASE+'/about.html">من نحن</a> · <a href="'+BASE+'/references.html">المراجع</a> · <a href="'+BASE+'/privacy.html">سياسة الخصوصية</a> · <a href="'+BASE+'/disclaimer.html">إخلاء المسؤولية</a></p></footer>'
  +'<script>window.SITE_BASE='+JSON.stringify(BASE)+';window.SITE_URL='+JSON.stringify(SITE)+';'+(o.data?'window.CALC='+jsonSafe(o.data)+';':'')+'</script>'
  +'<script src="'+BASE+'/app.js'+A+'" defer></script></body></html>';
 }
@@ -64,8 +91,8 @@ for(const c of calcs){
  const others=calcs.filter(o=>o!==c).map(o=>'<li><a href="'+BASE+'/'+o.slug+'/">'+o.title+'</a></li>').join('');
  const content='<div class="pagehead"><h1>'+c.title+'</h1><p class="lead">'+c.short+'</p>'+ecg+'</div>'+extra
   +'<form id="f" class="card" novalidate>'+form+'<button type="submit">احسب</button></form><div id="res" class="card result" aria-live="polite"></div><div id="after"></div>'
-  +'<article>'+body+'</article><section><h2>حاسبات أخرى</h2><ul>'+others+'</ul></section>'
-  +'<div class="medbox"><span class="mc">✚</span><p>هذه الأداة للتوعية فقط ولا تغني عن استشارة الطبيب. المعادلات مأخوذة من مراجع منشورة مثل WHO وACC/AHA وADA وKDIGO.</p></div>';
+  +'<p class="reviewed">آخر مراجعة: '+REVIEWED+' · <a href="'+BASE+'/references.html">المراجع</a> · <a href="'+ISSUES+'" rel="noopener" target="_blank">أبلغ عن خطأ</a></p><article>'+body+'</article><section><h2>حاسبات أخرى</h2><ul>'+others+'</ul></section>'
+  +'<div class="medbox"><span class="mc">✚</span><p>'+DISC+'</p></div>';
  const title=(F>=4&&m.title)?m.title+' | حاسبات طبية':c.title+' | حاسبات طبية';
  const desc=(F>=4&&m.desc)?m.desc:c.short;
  const ld=[{'@context':'https://schema.org','@type':'WebApplication',name:c.title,description:desc,inLanguage:'ar',applicationCategory:'HealthApplication',operatingSystem:'Any',offers:{'@type':'Offer',price:'0',priceCurrency:'USD'}}];
@@ -79,16 +106,20 @@ const tiles=calcs.map((c,i)=>{const m=M[c.slug]||{};return '<a class="tile" data
 const tools=F>=1?'<div class="searchbar"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 16l5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="q" type="search" placeholder="ابحث: eGFR أو سكر تراكمي أو BMI..." autocomplete="off" aria-label="بحث"></div><div class="tabs" role="tablist">'+CATS.map((c,i)=>'<button type="button" class="tab'+(i?'':' on')+'" data-cat="'+c[0]+'">'+c[1]+'</button>').join('')+'</div><p id="none" class="none" hidden>لا توجد نتائج. جرب كلمة أخرى بالعربي أو الإنجليزي.</p>':'';
 home='<section class="hero"><h1>حاسبات طبية مجانية بالعربي</h1><p>أدوات سريعة وسهلة لحساب مؤشرات صحتك، مع شرح مبسط لكل نتيجة.</p><div class="badges"><span class="badge">✚ '+calcs.length+' حاسبة مجانية</span><span class="badge">معادلات من مراجع طبية معتمدة</span><span class="badge">بدون تسجيل</span>'+(F>=3?'<button id="installBtn" class="badge installbtn" type="button" hidden>ثبّت التطبيق</button>':'')+'</div>'+ecg+'</section>'+tools+'<div class="grid">'+tiles+'</div>';
 write('index.html',layout({title:'حاسبات طبية: أدوات صحية مجانية بالعربي',desc:'حاسبات صحية وطبية مجانية بالعربية: مؤشر كتلة الجسم، السعرات، eGFR، السكر التراكمي، ضغط الدم والمزيد.',url:'/',content:home,ld:[{'@context':'https://schema.org','@type':'WebSite',name:'حاسبات طبية',url:SITE+'/',inLanguage:'ar'}]}));
-const aboutBody=F>=2?
+const aboutBody=
  '<p>موقع «حاسبات طبية» أدوات صحية مجانية بالعربية، تساعد على فهم مؤشرات مثل الوزن والسعرات ووظائف الكلى والسكر التراكمي وضغط الدم.</p>'
- +'<h2>من يقف وراء الموقع؟</h2><p>يعد الموقع ويديره طالب في كلية الطب (الفرقة الثانية)، ويستعين بأدوات ذكاء اصطناعي في البرمجة وكتابة الشرح. نذكر ذلك بوضوح حتى تعرف حدود ما نقدمه.</p>'
- +'<h2>كيف نعد المحتوى؟</h2><ul><li>كل حاسبة مبنية على معادلة منشورة، ونذكر اسم المعادلة ومرجعها داخل صفحة الأداة.</li><li>نكتب حدود كل معادلة ومتى تكون غير دقيقة.</li><li>لا يراجع الموقع حاليا طبيب متخصص. إذا كنت طبيبا وتريد الإبلاغ عن خطأ، فملاحظاتك مرحب بها وسنصححها.</li></ul>'
+ +'<h2>المنهج</h2><ul><li>كل حاسبة تطبق معادلة منشورة في ورقة علمية أو إرشاد رسمي، وليست معادلة مخترعة.</li><li>تتم مطابقة التطبيق مع المصدر الأصلي (المعامل والوحدات وحدود المعادلة).</li><li>كل صفحة أداة فيها اسم المعادلة وصيغتها ومرجعها، ومتى تكون النتيجة غير دقيقة، وتاريخ آخر مراجعة.</li></ul>'
+ +'<h2>المصادر</h2><p>أهم المصادر: WHO وACC/AHA وADA وKDIGO وACOG والأوراق الأصلية للمعادلات. القائمة الكاملة مع الروابط في <a href="'+BASE+'/references.html">صفحة المراجع</a>.</p>'
+ +'<h2>سياسة التحرير</h2><ul><li>تُبنى الأداة من المعادلة المنشورة كما هي، ثم تُجرب على أمثلة معروفة قبل النشر.</li><li>تُكتب حدود الأداة بوضوح، وأدوات الجرعات تحمل تحذيرا خاصا.</li><li>تُحدث الصفحة وتاريخ المراجعة عند أي تصحيح أو تغيير في المرجع.</li><li><strong>لم تتم مراجعة الموقع من طبيب متخصص حتى الآن.</strong> نذكر ذلك صراحة، ونرحب بأي ملاحظة من المختصين.</li><li>يستعين الموقع بأدوات ذكاء اصطناعي في كتابة الشرح والبرمجة، وتخضع مخرجاتها للمطابقة مع المصادر.</li></ul>'
+ +'<h2>من يقف وراء الموقع؟</h2><p>يُدار الموقع بواسطة Dr Sayouda.</p>'
+ +'<h2>الإبلاغ عن خطأ</h2><p>إذا وجدت خطأ في معادلة أو نص، أبلغنا عبر <a href="'+ISSUES+'" rel="noopener" target="_blank">صفحة الإبلاغ على GitHub</a> وسنراجعه ونصححه.</p>'
  +'<h2>الخصوصية والتمويل</h2><p>الحسابات تتم داخل متصفحك ولا نخزن ما تدخله. قد يعرض الموقع إعلانات لتغطية تكلفة التشغيل، ولا تؤثر الإعلانات على النتائج.</p>'
- :'<p>موقع حاسبات طبية يقدم أدوات صحية مجانية بالعربية مع شرح مبسط. المحتوى يعده ويراجعه طالب طب ويعتمد على معادلات ومراجع منشورة معروفة.</p>';
-const pages={about:['من نحن',aboutBody],
+ +'<p class="ref">'+DISC+'</p>';
+const pages={about:['من نحن <small class="by" dir="ltr">by Dr Sayouda</small>',aboutBody],
+ references:['المراجع والمصادر',refsBody],
  privacy:['سياسة الخصوصية','<p>لا نجمع ولا نخزن أي بيانات تدخلها في الحاسبات؛ كل الحسابات تتم داخل متصفحك. نحفظ في متصفحك فقط تفضيل الوضع الليلي. قد نستخدم خدمات إعلانية مثل Google AdSense تستخدم ملفات تعريف الارتباط لعرض إعلانات مناسبة، ويمكنك إدارتها من إعدادات إعلانات جوجل.</p>'],
  disclaimer:['إخلاء المسؤولية','<p>المعلومات في هذا الموقع للتوعية العامة فقط ولا تعد تشخيصا أو علاجا أو بديلا عن استشارة الطبيب المختص. لا تتخذ قرارا علاجيا اعتمادا على هذا الموقع وحده.</p>']};
-for(const k in pages){write(k+'.html',layout({title:pages[k][0]+' | حاسبات طبية',desc:pages[k][0],url:'/'+k+'.html',content:'<h1>'+pages[k][0]+'</h1>'+pages[k][1]}));urls.push('/'+k+'.html');}
+for(const k in pages){write(k+'.html',layout({title:pages[k][0].replace(/<[^>]*>/g,'')+' | حاسبات طبية',desc:pages[k][0].replace(/<[^>]*>/g,''),url:'/'+k+'.html',content:'<h1>'+pages[k][0]+'</h1>'+pages[k][1]}));urls.push('/'+k+'.html');}
 write('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+urls.map(u=>'<url><loc>'+SITE+u+'</loc></url>').join('')+'</urlset>');
 write('robots.txt','User-agent: *\nAllow: /\nSitemap: '+SITE+'/sitemap.xml\n');
 write('.nojekyll','');
