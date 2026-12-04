@@ -15,6 +15,7 @@ function layout({title,desc,url,content,ld}){return `<!doctype html><html lang="
 <footer><p>المحتوى للتوعية العامة فقط ولا يغني عن استشارة الطبيب. لا نخزن أي بيانات تدخلها.</p><p><a href="${BASE}/about.html">من نحن</a> · <a href="${BASE}/privacy.html">سياسة الخصوصية</a> · <a href="${BASE}/disclaimer.html">إخلاء المسؤولية</a></p></footer></body></html>`;}
 function write(p,c){fs.mkdirSync(path.dirname(path.join(out,p)),{recursive:true});fs.writeFileSync(path.join(out,p),c);}
 fs.copyFileSync('style.css',out+'/style.css');
+fs.readdirSync('.').filter(f=>/^google[0-9a-f]+\.html$/.test(f)).forEach(f=>fs.copyFileSync(f,out+'/'+f));
 const urls=['/'];
 for(const c of calcs){
  const f=c.fields.map(x=>{
