@@ -4,6 +4,7 @@ const BASE=process.env.BASE||'/hesabat-tibbiya';
 const SITE=process.env.SITE||('https://curious-mind-lab.github.io'+BASE);
 const ADS=process.env.ADSENSE_CLIENT||''; // e.g. ca-pub-XXXX, set after approval
 const out='dist';fs.rmSync(out,{recursive:true,force:true});fs.mkdirSync(out,{recursive:true});
+const ICON={bmi:'⚖️',calories:'🔥','water':'💧','due-date':'🤰','ideal-weight':'🎯',bmr:'⚡',protein:'🥩','waist-hip-ratio':'📏','body-fat':'💪',ovulation:'🌸',gfr:'🧪','blood-pressure':'🩺',bsa:'🧍','heart-rate-zones':'❤️','pregnancy-weight-gain':'👶',ldl:'🫀',hba1c:'🍬','corrected-calcium':'🦴','anion-gap':'⚗️','dose-by-weight':'💊'};
 const esc=s=>s.replace(/"/g,'&quot;');
 const adTag=ADS?`<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADS}" crossorigin="anonymous"></script>`:'';
 function layout({title,desc,url,content,ld}){return `<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -30,7 +31,7 @@ for(const c of calcs){
  write(`${c.slug}/index.html`,layout({title:c.title+' | حاسبات طبية',desc:c.short,url:`/${c.slug}/`,content,ld:{'@context':'https://schema.org','@type':'WebApplication',name:c.title,description:c.short,inLanguage:'ar',applicationCategory:'HealthApplication',operatingSystem:'Any',offers:{'@type':'Offer',price:'0',priceCurrency:'USD'}}}));
  urls.push(`/${c.slug}/`);
 }
-write('index.html',layout({title:'حاسبات طبية: أدوات صحية مجانية بالعربي',desc:'حاسبات صحية وطبية مجانية بالعربية: مؤشر كتلة الجسم، السعرات، الماء، موعد الولادة والمزيد.',url:'/',content:`<h1>حاسبات طبية مجانية بالعربي</h1><p class="lead">أدوات سريعة وسهلة لحساب مؤشرات صحتك، مع شرح مبسط لكل نتيجة.</p><div class="grid">${calcs.map(c=>`<a class="tile" href="${BASE}/${c.slug}/"><h2>${c.title}</h2><p>${c.short}</p></a>`).join('')}</div>`}));
+write('index.html',layout({title:'حاسبات طبية: أدوات صحية مجانية بالعربي',desc:'حاسبات صحية وطبية مجانية بالعربية: مؤشر كتلة الجسم، السعرات، الماء، موعد الولادة والمزيد.',url:'/',content:`<section class="hero"><h1>حاسبات طبية مجانية بالعربي</h1><p>أدوات سريعة وسهلة لحساب مؤشرات صحتك، مع شرح مبسط لكل نتيجة.</p><span class="badge">${calcs.length} حاسبة مجانية، بدون تسجيل</span></section><div class="grid">${calcs.map((c,i)=>`<a class="tile" style="animation-delay:${i*40}ms" href="${BASE}/${c.slug}/"><span class="ic">${ICON[c.slug]||'🩺'}</span><h2>${c.title}</h2><p>${c.short}</p></a>`).join('')}</div>`}));
 const pages={about:['من نحن','<p>موقع حاسبات طبية يقدم أدوات صحية مجانية بالعربية مع شرح مبسط. المحتوى يعده ويراجعه طالب طب ويعتمد على معادلات ومراجع منشورة معروفة. نحاول تحديث المحتوى باستمرار.</p>'],
  privacy:['سياسة الخصوصية','<p>لا نجمع ولا نخزن أي بيانات تدخلها في الحاسبات؛ كل الحسابات تتم داخل متصفحك. قد نستخدم خدمات إعلانية مثل Google AdSense تستخدم ملفات تعريف الارتباط لعرض إعلانات مناسبة، ويمكنك إدارتها من إعدادات إعلانات جوجل.</p>'],
  disclaimer:['إخلاء المسؤولية','<p>المعلومات في هذا الموقع للتوعية العامة فقط ولا تعد تشخيصا أو علاجا أو بديلا عن استشارة الطبيب المختص. لا تتخذ قرارا علاجيا اعتمادا على هذا الموقع وحده.</p>']};
