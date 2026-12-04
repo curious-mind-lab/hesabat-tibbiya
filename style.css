@@ -66,3 +66,7 @@ section ul{padding-inline-start:20px}section a,footer a{color:var(--link)}
 .medbox{display:flex;gap:12px;align-items:flex-start;background:var(--med);border:1px solid var(--medb);border-radius:14px;padding:12px 16px;margin:20px 0}.medbox p{margin:0;font-size:.9rem;color:var(--medt)}.mc{flex:none;width:28px;height:28px;border-radius:50%;background:#0b6e8a;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700}
 footer{font-size:.85rem;color:var(--mut);text-align:center;padding:26px 16px;border-top:1px solid var(--line);margin-top:34px}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+.reviewed{color:var(--mut);font-size:.88rem;margin:8px 4px 0}.reviewed a{color:var(--link)}
+.by{font-size:.5em;font-weight:600;color:var(--mut);margin-inline-start:10px;white-space:nowrap}
+ul.refs li{margin:8px 0}ul.refs a{word-break:break-word}
+footer p[dir=ltr]{font-weight:600;margin:0 0 6px}
