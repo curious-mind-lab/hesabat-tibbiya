@@ -1,5 +1,5 @@
 const fs=require('fs'),path=require('path');
-const calcs=require('./calcs.js');
+const calcs=require('./calcs.js').concat(require('./calcs2.js'));
 const BASE=process.env.BASE||'/hesabat-tibbiya';
 const SITE=process.env.SITE||('https://curious-mind-lab.github.io'+BASE);
 const ADS=process.env.ADSENSE_CLIENT||''; // e.g. ca-pub-XXXX, set after approval
