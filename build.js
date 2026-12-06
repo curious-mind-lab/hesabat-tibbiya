@@ -1,6 +1,7 @@
 const fs=require('fs'),path=require('path');
 const calcs=require('./calcs.js').concat(require('./calcs2.js'));
 const {U,CATS,M}=require('./meta.js');
+const ARTS=require('./articles.js');
 const BASE=process.env.BASE||'/hesabat-tibbiya';
 const SITE=process.env.SITE||('https://curious-mind-lab.github.io'+BASE);
 const ADS=process.env.ADSENSE_CLIENT||'';
@@ -52,9 +53,9 @@ function layout(o){
  +(F>=3?'<link rel="manifest" href="'+BASE+'/manifest.json"><meta name="theme-color" content="#0b6e8a"><link rel="icon" href="'+BASE+'/icon.svg" type="image/svg+xml">':'')
  +'<link rel="stylesheet" href="'+BASE+'/style.css'+A+'">'+adTag
  +(o.ld||[]).map(x=>'<script type="application/ld+json">'+jsonSafe(x)+'</script>').join('')+'</head><body>'
- +'<header><a class="brand" href="'+BASE+'/">'+cross+'<span>حاسبات طبية</span></a><nav><a href="'+BASE+'/about.html">من نحن</a><a href="'+BASE+'/privacy.html">الخصوصية</a>'+themeBtn+'</nav></header>'
+ +'<header><a class="brand" href="'+BASE+'/">'+cross+'<span>حاسبات طبية</span></a><nav><a href="'+BASE+'/articles/">مقالات</a><a href="'+BASE+'/about.html">من نحن</a><a href="'+BASE+'/privacy.html">الخصوصية</a>'+themeBtn+'</nav></header>'
  +'<main>'+o.content+'</main>'
- +'<footer><p>المحتوى للتوعية العامة فقط ولا يغني عن استشارة الطبيب. لا نخزن أي بيانات تدخلها.'+(F>=3?' الموقع يعمل بدون إنترنت بعد أول زيارة.':'')+'</p><p dir="ltr">by Dr Sayouda</p><p><a href="'+BASE+'/about.html">من نحن</a> · <a href="'+BASE+'/references.html">المراجع</a> · <a href="'+BASE+'/privacy.html">سياسة الخصوصية</a> · <a href="'+BASE+'/disclaimer.html">إخلاء المسؤولية</a></p></footer>'
+ +'<footer><p>المحتوى للتوعية العامة فقط ولا يغني عن استشارة الطبيب. لا نخزن أي بيانات تدخلها.'+(F>=3?' الموقع يعمل بدون إنترنت بعد أول زيارة.':'')+'</p><p dir="ltr">by Dr Sayouda</p><p><a href="'+BASE+'/about.html">من نحن</a> · <a href="'+BASE+'/references.html">المراجع</a> · <a href="'+BASE+'/articles/">مقالات</a> · <a href="'+BASE+'/privacy.html">سياسة الخصوصية</a> · <a href="'+BASE+'/disclaimer.html">إخلاء المسؤولية</a></p></footer>'
  +'<script>window.SITE_BASE='+JSON.stringify(BASE)+';window.SITE_URL='+JSON.stringify(SITE)+';'+(o.data?'window.CALC='+jsonSafe(o.data)+';':'')+'</script>'
  +'<script src="'+BASE+'/app.js'+A+'" defer></script></body></html>';
 }
@@ -105,6 +106,7 @@ let home;
 const tiles=calcs.map((c,i)=>{const m=M[c.slug]||{};return '<a class="tile" data-cat="'+(m.cat||'nut')+'" data-s="'+esc(c.title+' '+c.short+' '+(m.kw||''))+'" style="animation-delay:'+(i*30)+'ms" href="'+BASE+'/'+c.slug+'/"><span class="ic">'+(ICON[c.slug]||'🩺')+'</span><h2>'+c.title+'</h2><p>'+c.short+'</p></a>';}).join('');
 const tools=F>=1?'<div class="searchbar"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 16l5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="q" type="search" placeholder="ابحث: eGFR أو سكر تراكمي أو BMI..." autocomplete="off" aria-label="بحث"></div><div class="tabs" role="tablist">'+CATS.map((c,i)=>'<button type="button" class="tab'+(i?'':' on')+'" data-cat="'+c[0]+'">'+c[1]+'</button>').join('')+'</div><p id="none" class="none" hidden>لا توجد نتائج. جرب كلمة أخرى بالعربي أو الإنجليزي.</p>':'';
 home='<section class="hero"><h1>حاسبات طبية مجانية بالعربي</h1><p>أدوات سريعة وسهلة لحساب مؤشرات صحتك، مع شرح مبسط لكل نتيجة.</p><div class="badges"><span class="badge">✚ '+calcs.length+' حاسبة مجانية</span><span class="badge">معادلات من مراجع طبية معتمدة</span><span class="badge">بدون تسجيل</span>'+(F>=3?'<button id="installBtn" class="badge installbtn" type="button" hidden>ثبّت التطبيق</button>':'')+'</div>'+ecg+'</section>'+tools+'<div class="grid">'+tiles+'</div>';
+home+='<section><h2>مقالات تشرح معنى النتائج</h2><p class="lead">شرح مبسط لتحاليل وقياسات شائعة، مبني على نفس المراجع اللي بنستخدمها في الحاسبات.</p><div class="grid">'+ARTS.map(a=>'<a class="tile art" href="'+BASE+'/articles/'+a.slug+'/"><h2>'+a.title+'</h2><p>'+a.desc+'</p></a>').join('')+'</div></section>';
 write('index.html',layout({title:'حاسبات طبية: أدوات صحية مجانية بالعربي',desc:'حاسبات صحية وطبية مجانية بالعربية: مؤشر كتلة الجسم، السعرات، eGFR، السكر التراكمي، ضغط الدم والمزيد.',url:'/',content:home,ld:[{'@context':'https://schema.org','@type':'WebSite',name:'حاسبات طبية',url:SITE+'/',inLanguage:'ar'}]}));
 const aboutBody=
  '<p>موقع «حاسبات طبية» أدوات صحية مجانية بالعربية، تساعد على فهم مؤشرات مثل الوزن والسعرات ووظائف الكلى والسكر التراكمي وضغط الدم.</p>'
@@ -120,6 +122,22 @@ const pages={about:['من نحن <small class="by" dir="ltr">by Dr Sayouda</smal
  privacy:['سياسة الخصوصية','<p>لا نجمع ولا نخزن أي بيانات تدخلها في الحاسبات؛ كل الحسابات تتم داخل متصفحك. نحفظ في متصفحك فقط تفضيل الوضع الليلي. قد نستخدم خدمات إعلانية مثل Google AdSense تستخدم ملفات تعريف الارتباط لعرض إعلانات مناسبة، ويمكنك إدارتها من إعدادات إعلانات جوجل.</p>'],
  disclaimer:['إخلاء المسؤولية','<p>المعلومات في هذا الموقع للتوعية العامة فقط ولا تعد تشخيصا أو علاجا أو بديلا عن استشارة الطبيب المختص. لا تتخذ قرارا علاجيا اعتمادا على هذا الموقع وحده.</p>']};
 for(const k in pages){write(k+'.html',layout({title:pages[k][0].replace(/<[^>]*>/g,'')+' | حاسبات طبية',desc:pages[k][0].replace(/<[^>]*>/g,''),url:'/'+k+'.html',content:'<h1>'+pages[k][0]+'</h1>'+pages[k][1]}));urls.push('/'+k+'.html');}
+// articles
+const artTile=a=>'<a class="tile art" href="'+BASE+'/articles/'+a.slug+'/"><h2>'+a.title+'</h2><p>'+a.desc+'</p><p class="ref">'+a.date+'</p></a>';
+write('articles/index.html',layout({title:'مقالات طبية مبسطة بالعربي | حاسبات طبية',desc:'مقالات قصيرة تشرح معنى نتائج التحاليل والقياسات: وظائف الكلى وeGFR، السكر التراكمي HbA1c، ضغط الدم.',url:'/articles/',content:'<div class="pagehead"><h1>مقالات</h1><p class="lead">شرح مبسط لمعنى الأرقام في تحاليلك وقياساتك، مبني على مراجع منشورة.</p></div><div class="grid">'+ARTS.map(artTile).join('')+'</div><div class="medbox"><span class="mc">✚</span><p>'+DISC+'</p></div>'}));
+urls.push('/articles/');
+for(const a of ARTS){
+ const ld=[{'@context':'https://schema.org','@type':'Article',headline:a.title,description:a.desc,inLanguage:'ar',datePublished:a.dateISO,dateModified:a.dateISO,author:{'@type':'Person',name:'Dr Sayouda'},publisher:{'@type':'Organization',name:'حاسبات طبية'},mainEntityOfPage:SITE+'/articles/'+a.slug+'/'}];
+ const rel=(a.related||[]).filter(x=>bySlug[x]).map(x=>'<li><a href="'+BASE+'/'+x+'/">'+bySlug[x].title+'</a></li>').join('');
+ const content='<div class="pagehead"><h1>'+a.title+'</h1><p class="lead">'+a.desc+'</p></div>'
+  +'<p class="reviewed">آخر مراجعة: '+a.date+' · بقلم Dr Sayouda · <a href="'+BASE+'/references.html">المراجع</a></p>'
+  +'<article class="post">'+a.body+'</article>'
+  +(rel?'<section><h2>حاسبات مرتبطة</h2><ul>'+rel+'</ul></section>':'')
+  +'<p><a href="'+BASE+'/articles/">كل المقالات</a></p>'
+  +'<div class="medbox"><span class="mc">✚</span><p>'+DISC+'</p></div>';
+ write('articles/'+a.slug+'/index.html',layout({title:a.title+' | حاسبات طبية',desc:a.desc,url:'/articles/'+a.slug+'/',content,ld}));
+ urls.push('/articles/'+a.slug+'/');
+}
 write('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+urls.map(u=>'<url><loc>'+SITE+u+'</loc></url>').join('')+'</urlset>');
 write('robots.txt','User-agent: *\nAllow: /\nSitemap: '+SITE+'/sitemap.xml\n');
 write('.nojekyll','');
