@@ -90,9 +90,11 @@ for(const c of calcs){
  }
  if(F>=4&&m.faq)body+='<h2>أسئلة شائعة</h2><div class="faq">'+m.faq.map(q=>'<details><summary>'+q[0]+'</summary><p>'+q[1]+'</p></details>').join('')+'</div>';
  const others=calcs.filter(o=>o!==c).map(o=>'<li><a href="'+BASE+'/'+o.slug+'/">'+o.title+'</a></li>').join('');
+ const relArts=ARTS.filter(a=>(a.related||[]).includes(c.slug));
+ const relHtml=relArts.length?'<section><h2>اقرأ كمان</h2><p class="lead">شرح أوسع لمعنى النتيجة وطريقة قراءتها.</p><div class="grid">'+relArts.map(a=>'<a class="tile art" href="'+BASE+'/articles/'+a.slug+'/"><h2>'+a.title+'</h2><p>'+a.desc+'</p></a>').join('')+'</div></section>':'';
  const content='<div class="pagehead"><h1>'+c.title+'</h1><p class="lead">'+c.short+'</p>'+ecg+'</div>'+extra
   +'<form id="f" class="card" novalidate>'+form+'<button type="submit">احسب</button></form><div id="res" class="card result" aria-live="polite"></div><div id="after"></div>'
-  +'<p class="reviewed">آخر مراجعة: '+REVIEWED+' · <a href="'+BASE+'/references.html">المراجع</a> · <a href="'+ISSUES+'" rel="noopener" target="_blank">أبلغ عن خطأ</a></p><article>'+body+'</article><section><h2>حاسبات أخرى</h2><ul>'+others+'</ul></section>'
+  +'<p class="reviewed">آخر مراجعة: '+REVIEWED+' · <a href="'+BASE+'/references.html">المراجع</a> · <a href="'+ISSUES+'" rel="noopener" target="_blank">أبلغ عن خطأ</a></p><article>'+body+'</article><section><h2>حاسبات أخرى</h2><ul>'+others+'</ul></section>'+relHtml
   +'<div class="medbox"><span class="mc">✚</span><p>'+DISC+'</p></div>';
  const title=(F>=4&&m.title)?m.title+' | حاسبات طبية':c.title+' | حاسبات طبية';
  const desc=(F>=4&&m.desc)?m.desc:c.short;
