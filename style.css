@@ -88,3 +88,5 @@ footer p[dir=ltr]{font-weight:600;margin:0 0 6px}
  header nav a[href$="privacy.html"]{display:none}
  .themebtn{width:34px;height:34px;margin-inline-start:8px}
 }
+.intro{margin:14px 0 4px;color:var(--ink);font-size:1rem;line-height:1.95}
+@media(max-width:560px){.intro{font-size:.97rem}}
