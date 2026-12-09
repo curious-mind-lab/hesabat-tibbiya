@@ -2,6 +2,7 @@ const fs=require('fs'),path=require('path');
 const calcs=require('./calcs.js').concat(require('./calcs2.js'));
 const {U,CATS,M}=require('./meta.js');
 const ARTS=require('./articles.js');
+const INTROS=require('./intros.js');
 const BASE=process.env.BASE||'/hesabat-tibbiya';
 const SITE=process.env.SITE||('https://curious-mind-lab.github.io'+BASE);
 const ADS=process.env.ADSENSE_CLIENT||'';
@@ -92,7 +93,8 @@ for(const c of calcs){
  const others=calcs.filter(o=>o!==c).map(o=>'<li><a href="'+BASE+'/'+o.slug+'/">'+o.title+'</a></li>').join('');
  const relArts=ARTS.filter(a=>(a.related||[]).includes(c.slug));
  const relHtml=relArts.length?'<section><h2>اقرأ كمان</h2><p class="lead">شرح أوسع لمعنى النتيجة وطريقة قراءتها.</p><div class="grid">'+relArts.map(a=>'<a class="tile art" href="'+BASE+'/articles/'+a.slug+'/"><h2>'+a.title+'</h2><p>'+a.desc+'</p></a>').join('')+'</div></section>':'';
- const content='<div class="pagehead"><h1>'+c.title+'</h1><p class="lead">'+c.short+'</p>'+ecg+'</div>'+extra
+ const intro=INTROS[c.slug]?'<p class="intro">'+INTROS[c.slug]+'</p>':'';
+ const content='<div class="pagehead"><h1>'+c.title+'</h1><p class="lead">'+c.short+'</p>'+ecg+'</div>'+intro+extra
   +'<form id="f" class="card" novalidate>'+form+'<button type="submit">احسب</button></form><div id="res" class="card result" aria-live="polite"></div><div id="after"></div>'
   +'<p class="reviewed">آخر مراجعة: '+REVIEWED+' · <a href="'+BASE+'/references.html">المراجع</a> · <a href="'+ISSUES+'" rel="noopener" target="_blank">أبلغ عن خطأ</a></p><article>'+body+'</article><section><h2>حاسبات أخرى</h2><ul>'+others+'</ul></section>'+relHtml
   +'<div class="medbox"><span class="mc">✚</span><p>'+DISC+'</p></div>';
@@ -125,6 +127,7 @@ const pages={about:['من نحن <small class="by" dir="ltr">by Dr Sayouda</smal
  disclaimer:['إخلاء المسؤولية','<p>المعلومات في هذا الموقع للتوعية العامة فقط ولا تعد تشخيصا أو علاجا أو بديلا عن استشارة الطبيب المختص. لا تتخذ قرارا علاجيا اعتمادا على هذا الموقع وحده.</p>']};
 for(const k in pages){write(k+'.html',layout({title:pages[k][0].replace(/<[^>]*>/g,'')+' | حاسبات طبية',desc:pages[k][0].replace(/<[^>]*>/g,''),url:'/'+k+'.html',content:'<h1>'+pages[k][0]+'</h1>'+pages[k][1]}));urls.push('/'+k+'.html');}
 // articles
+const otherArts=a=>{const score=x=>((x.related||[]).filter(r=>(a.related||[]).includes(r)).length);return ARTS.filter(x=>x.slug!==a.slug).sort((p,q)=>score(q)-score(p)).slice(0,2)};
 const artTile=a=>'<a class="tile art" href="'+BASE+'/articles/'+a.slug+'/"><h2>'+a.title+'</h2><p>'+a.desc+'</p><p class="ref">'+a.date+'</p></a>';
 write('articles/index.html',layout({title:'مقالات طبية مبسطة بالعربي | حاسبات طبية',desc:'مقالات قصيرة تشرح معنى نتائج التحاليل والقياسات: وظائف الكلى وeGFR، السكر التراكمي HbA1c، ضغط الدم.',url:'/articles/',content:'<div class="pagehead"><h1>مقالات</h1><p class="lead">شرح مبسط لمعنى الأرقام في تحاليلك وقياساتك، مبني على مراجع منشورة.</p></div><div class="grid">'+ARTS.map(artTile).join('')+'</div><div class="medbox"><span class="mc">✚</span><p>'+DISC+'</p></div>'}));
 urls.push('/articles/');
@@ -135,6 +138,7 @@ for(const a of ARTS){
   +'<p class="reviewed">آخر مراجعة: '+a.date+' · بقلم Dr Sayouda · <a href="'+BASE+'/references.html">المراجع</a></p>'
   +'<article class="post">'+a.body+'</article>'
   +(rel?'<section><h2>حاسبات مرتبطة</h2><ul>'+rel+'</ul></section>':'')
+  +'<section><h2>مقالات أخرى</h2><div class="grid">'+otherArts(a).map(x=>'<a class="tile art" href="'+BASE+'/articles/'+x.slug+'/"><h2>'+x.title+'</h2><p>'+x.desc+'</p></a>').join('')+'</div></section>'
   +'<p><a href="'+BASE+'/articles/">كل المقالات</a></p>'
   +'<div class="medbox"><span class="mc">✚</span><p>'+DISC+'</p></div>';
  write('articles/'+a.slug+'/index.html',layout({title:a.title+' | حاسبات طبية',desc:a.desc,url:'/articles/'+a.slug+'/',content,ld}));
