@@ -56,7 +56,7 @@ function layout(o){
  +(o.ld||[]).map(x=>'<script type="application/ld+json">'+jsonSafe(x)+'</script>').join('')+'</head><body>'
  +'<header><a class="brand" href="'+BASE+'/">'+cross+'<span>حاسبات طبية</span></a><nav><a href="'+BASE+'/articles/">مقالات</a><a href="'+BASE+'/about.html">من نحن</a><a href="'+BASE+'/privacy.html">الخصوصية</a>'+themeBtn+'</nav></header>'
  +'<main>'+o.content+'</main>'
- +'<footer><p>المحتوى للتوعية العامة فقط ولا يغني عن استشارة الطبيب. لا نخزن أي بيانات تدخلها.'+(F>=3?' الموقع يعمل بدون إنترنت بعد أول زيارة.':'')+'</p><p dir="ltr">by Dr Sayouda</p><p><a href="'+BASE+'/about.html">من نحن</a> · <a href="'+BASE+'/references.html">المراجع</a> · <a href="'+BASE+'/articles/">مقالات</a> · <a href="'+BASE+'/privacy.html">سياسة الخصوصية</a> · <a href="'+BASE+'/disclaimer.html">إخلاء المسؤولية</a></p></footer>'
+ +'<footer><p>المحتوى للتوعية العامة فقط ولا يغني عن استشارة الطبيب. لا نخزن أي بيانات تدخلها.'+(F>=3?' الموقع يعمل بدون إنترنت بعد أول زيارة.':'')+'</p><p dir="ltr">by Dr Sayouda</p><p><a href="'+BASE+'/about.html">من نحن</a> · <a href="'+BASE+'/references.html">المراجع</a> · <a href="'+BASE+'/articles/">مقالات</a> · <a href="'+BASE+'/contact.html">تواصل معنا</a> · <a href="'+BASE+'/privacy.html">سياسة الخصوصية</a> · <a href="'+BASE+'/disclaimer.html">إخلاء المسؤولية</a></p></footer>'
  +'<script>window.SITE_BASE='+JSON.stringify(BASE)+';window.SITE_URL='+JSON.stringify(SITE)+';'+(o.data?'window.CALC='+jsonSafe(o.data)+';':'')+'</script>'
  +'<script src="'+BASE+'/app.js'+A+'" defer></script></body></html>';
 }
@@ -123,7 +123,23 @@ const aboutBody=
  +'<p class="ref">'+DISC+'</p>';
 const pages={about:['من نحن <small class="by" dir="ltr">by Dr Sayouda</small>',aboutBody],
  references:['المراجع والمصادر',refsBody],
- privacy:['سياسة الخصوصية','<p>لا نجمع ولا نخزن أي بيانات تدخلها في الحاسبات؛ كل الحسابات تتم داخل متصفحك. نحفظ في متصفحك فقط تفضيل الوضع الليلي. قد نستخدم خدمات إعلانية مثل Google AdSense تستخدم ملفات تعريف الارتباط لعرض إعلانات مناسبة، ويمكنك إدارتها من إعدادات إعلانات جوجل.</p>'],
+ privacy:['سياسة الخصوصية',
+ '<p>آخر تحديث: 11 ديسمبر 2026. توضح هذه الصفحة ما يجمعه موقع «حاسبات طبية» وما لا يجمعه، وكيف تُستخدم الإعلانات.</p>'
+ +'<h2>ما لا نجمعه</h2><p>كل الحسابات تتم داخل متصفحك. الأرقام التي تدخلها (الوزن، الطول، نتائج التحاليل، التواريخ) لا تُرسل إلى أي خادم ولا تُخزن عندنا، ولا نطلب تسجيل دخول ولا بريد إلكتروني لاستخدام أي حاسبة.</p>'
+ +'<h2>ما يُحفظ في متصفحك</h2><p>نحفظ تفضيلا واحدا فقط في التخزين المحلي للمتصفح: الوضع الليلي أو النهاري. ويمكنك حذفه بمسح بيانات الموقع من إعدادات المتصفح. ولأن الموقع يعمل بدون إنترنت بعد أول زيارة، يحفظ المتصفح نسخة من الصفحات في ذاكرة التخزين المؤقت (cache).</p>'
+ +'<h2>الإعلانات وملفات تعريف الارتباط</h2><p>قد يعرض الموقع إعلانات من شبكات إعلانية مثل Google AdSense لتغطية تكلفة التشغيل. تستخدم جوجل وشركاؤها من الموردين الخارجيين ملفات تعريف ارتباط (cookies) لعرض إعلانات بناء على زياراتك السابقة لهذا الموقع أو لمواقع أخرى. ويستخدمون أيضا ملف تعريف ارتباط DoubleClick لعرض إعلانات مخصصة. ويمكنك تعطيل الإعلانات المخصصة من <a href="https://www.google.com/settings/ads" rel="noopener" target="_blank">إعدادات إعلانات جوجل</a>، أو معرفة المزيد عن الإعلانات المخصصة من <a href="https://www.aboutads.info/choices/" rel="noopener" target="_blank">www.aboutads.info</a>.</p>'
+ +'<h2>ما لا نفعله</h2><p>لا نبيع بيانات ولا نشارك أي بيانات شخصية مع أطراف أخرى، لعدم وجود بيانات شخصية نجمعها أصلا. ولا نستخدم حاليا أدوات تحليلات تتبع مثل Google Analytics. وإذا أضفنا أي أداة مستقبلا سنحدّث هذه الصفحة قبل تشغيلها.</p>'
+ +'<h2>الاستضافة</h2><p>يُستضاف الموقع على GitHub Pages. خادم الاستضافة قد يسجل عنوان IP ووكيل المستخدم لأغراض أمنية وتشغيلية، ولا نصل إلى هذه السجلات ولا نستخدمها.</p>'
+ +'<h2>الأطفال</h2><p>الموقع للتوعية العامة وليس موجها لمن هم دون 16 عاما، ولا نجمع بيانات عن أي شخص بأي عمر.</p>'
+ +'<h2>التغييرات</h2><p>عند أي تغيير في هذه السياسة نحدّث تاريخ آخر تحديث أعلى الصفحة.</p>'
+ +'<h2>التواصل</h2><p>لأي سؤال عن الخصوصية راسلنا عبر <a href="'+BASE+'/contact.html">صفحة التواصل</a>.</p>'],
+ contact:['تواصل معنا',
+ '<p>يسعدنا أي ملاحظة أو تصحيح. أسرع طريقة للتواصل هي صفحة الإبلاغ على GitHub، وهي عامة ويستطيع أي شخص متابعة الرد عليها.</p>'
+ +'<h2>للإبلاغ عن خطأ</h2><p>افتح <a href="'+ISSUES+'" rel="noopener" target="_blank">صفحة الإبلاغ على GitHub</a> واكتب: رابط الصفحة، وما هي النتيجة التي ظهرت لك، وما تتوقع أن تكون. لو كان الخطأ في معادلة، اذكر المرجع إن أمكن.</p>'
+ +'<h2>للاقتراحات</h2><p>لو عندك اقتراح لحاسبة جديدة أو لتحسين الشرح، اكتبه في نفس الصفحة مع سبب الحاجة إليه.</p>'
+ +'<h2>ما لا نقدمه</h2><p>لا نقدم استشارات طبية فردية ولا نجيب على أسئلة عن حالات شخصية أو نتائج تحاليل لأشخاص. مثل هذه الأسئلة تحتاج طبيبا يرى التاريخ المرضي كاملا.</p>'
+ +'<h2>مدة الرد</h2><p>نحاول الرد على البلاغات خلال أيام قليلة، وأولوية التصحيح للمعادلات والأخطاء الطبية.</p>'
+ +'<p class="ref">'+DISC+'</p>'],
  disclaimer:['إخلاء المسؤولية','<p>المعلومات في هذا الموقع للتوعية العامة فقط ولا تعد تشخيصا أو علاجا أو بديلا عن استشارة الطبيب المختص. لا تتخذ قرارا علاجيا اعتمادا على هذا الموقع وحده.</p>']};
 for(const k in pages){write(k+'.html',layout({title:pages[k][0].replace(/<[^>]*>/g,'')+' | حاسبات طبية',desc:pages[k][0].replace(/<[^>]*>/g,''),url:'/'+k+'.html',content:'<h1>'+pages[k][0]+'</h1>'+pages[k][1]}));urls.push('/'+k+'.html');}
 // articles
@@ -146,6 +162,7 @@ for(const a of ARTS){
 }
 write('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+urls.map(u=>'<url><loc>'+SITE+u+'</loc></url>').join('')+'</urlset>');
 write('robots.txt','User-agent: *\nAllow: /\nSitemap: '+SITE+'/sitemap.xml\n');
+if(ADS)write('ads.txt','google.com, '+ADS+', DIRECT, f08c47fec0942fa0\n');
 write('.nojekyll','');
 if(F>=3){
  write('manifest.json',JSON.stringify({name:'حاسبات طبية',short_name:'حاسبات طبية',lang:'ar',dir:'rtl',start_url:BASE+'/',scope:BASE+'/',display:'standalone',background_color:'#f1f8fb',theme_color:'#0b6e8a',icons:[{src:BASE+'/icon.svg',sizes:'any',type:'image/svg+xml',purpose:'any maskable'}]}));
